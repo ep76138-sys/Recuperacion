@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simulador Térmico — DₙT</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"> <strong>Simulador Térmico</strong> — DₙT</div>
+    <div class="meta-small">Proyecto: Cálculo de Varias Variables • Creado por: <span id="metaAutor">Azucena</span></div>
+  </header>
+
+  <main class="container">
+    <!-- PANEL CONTROL -->
+    <aside class="panel">
+      <h2>Controles</h2>
+
+      <div class="group">
+        <label>Autor / Alumno</label>
+        <input id="autor" placeholder="Tu nombre (Erica Azucena Perez Rivera)" value="Erica Azucena Perez Rivera" />
+      </div>
+
+      <div class="group">
+        <label>Materia / Carrera / Grupo</label>
+        <input id="materia" placeholder="Cálculo de Varias Variables" value="Cálculo de Varias Variables" />
+        <input id="carrera" placeholder="Ingeniería..." value="Ingeniería en Tecnologías de la información" />
+        <input id="grupo" placeholder="142" value="142" />
+      </div>
+
+      <div class="group">
+        <label>Función T(x,y) — usar x,y y funciones: exp, sin, cos, sqrt, pow, etc.</label>
+        <textarea id="texpr">100*exp(-(((x-0.5)*(x-0.5))+((y-0.5)*(y-0.5)))/0.01)</textarea>
+      </div>
+
+      <div class="group">
+        <label>Conductividad k(x,y) (opcional)</label>
+        <input id="kexpr" placeholder="ej: 1 + 2*(x-0.5)" />
+      </div>
+
+      <div class="group row">
+        <div>
+          <label>Centro conductor (x)</label>
+          <input id="cx" value="0.5" />
+        </div>
+        <div>
+          <label>Centro conductor (y)</label>
+          <input id="cy" value="0.5" />
+        </div>
+        <div>
+          <label>Radio (u.m.)</label>
+          <input id="cr" value="0.08" />
+        </div>
+      </div>
+
+      <div class="group row">
+        <div>
+          <label>Resolución (px muestreo)</label>
+          <input id="res" value="160" />
+        </div>
+        <div>
+          <label>Ring samples</label>
+          <input id="ringSamples" value="240" />
+        </div>
+      </div>
+
+      <div class="group">
+        <label>Visualización</label>
+        <select id="vis">
+          <option value="heat">Anillo: DₙT alrededor</option>
+          <option value="heatmap">Heatmap (DₙT en todo)</option>
+          <option value="grad">Campo ∇T (vectores)</option>
+        </select>
+      </div>
+
+      <div class="group actions">
+        <button id="run" class="btn">Actualizar</button>
+        <button id="exampleBtn" class="btn alt">Ejemplos</button>
+        <button id="exportBtn" class="btn outline">Exportar PNG</button>
+      </div>
+
+      <div class="notes">
+        <strong>Interpretación:</strong> DₙT = ∇T·n (derivada direccional hacia afuera). Flujo normal = -k·DₙT.
+      </div>
+    </aside>
+
+    <!-- CANVAS / VIS -->
+    <section class="viewer">
+      <div class="viewerTop">
+        <div class="info">
+          <div><strong>Modo:</strong> <span id="modeLabel">Anillo</span></div>
+          <div class="small">Rango x,y en [0,1] (unidades normalizadas)</div>
+        </div>
+        <div class="legend">
+          <div class="swatch"></div>
+          <div class="small">Azul = -, Amarillo = 0, Rojo = +</div>
+        </div>
+      </div>
+
+      <canvas id="c" class="canvas"></canvas>
+
+      <div class="bottomRow">
+        <div class="stats">
+          <div>DnT min: <span id="minVal">-</span></div>
+          <div>DnT max: <span id="maxVal">-</span></div>
+        </div>
+        <div class="help small">
+          <button id="toggleHelp" class="linkish">Ayuda</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="examplesDlg" class="dialog">
+    <form method="dialog">
+      <h3>Ejemplos rápidos</h3>
+      <button type="button" data-ex="gauss">Cable caliente (gauss)</button>
+      <button type="button" data-ex="linear">Gradiente lineal</button>
+      <button type="button" data-ex="two">Dos fuentes</button>
+      <button id="closeEx" class="close">Cerrar</button>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+  
+</body>
+</html>
+
